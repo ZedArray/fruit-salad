@@ -7,6 +7,9 @@ public class StageManager : MonoBehaviour
 {
     [SerializeField] private StageData stageData;
     [SerializeField] private TMP_Text stageNameText;
+    [Tooltip("Speech bubble wrapping the text; shown/hidden instead of the text. Falls back to the text object.")]
+    [SerializeField] private GameObject stageBubble;
+    private GameObject Bubble => stageBubble != null ? stageBubble : stageNameText.gameObject;
     [SerializeField] private float stageNameDuration = 2f;
     [SerializeField] private float typeDelay = 0.04f;
     [SerializeField] private float eraseDelay = 0.015f;
@@ -25,7 +28,7 @@ public class StageManager : MonoBehaviour
     {
         stage = -1;
         stageAmount = stageData.stages.Length;
-        if (stageNameText != null) stageNameText.gameObject.SetActive(false);
+        if (stageNameText != null) Bubble.SetActive(false);
         populateComponents();
         ChangeStage();
     }
@@ -64,7 +67,7 @@ public class StageManager : MonoBehaviour
     {
         stageNameText.text = line;
         stageNameText.maxVisibleCharacters = 0;
-        stageNameText.gameObject.SetActive(true);
+        Bubble.SetActive(true);
         stageNameText.ForceMeshUpdate();
         int count = stageNameText.textInfo.characterCount;
         char[] chars = new char[count]; // copied: textInfo is rebuilt as visibility changes
@@ -82,7 +85,7 @@ public class StageManager : MonoBehaviour
             stageNameText.maxVisibleCharacters = i;
             yield return new WaitForSeconds(eraseDelay);
         }
-        stageNameText.gameObject.SetActive(false);
+        Bubble.SetActive(false);
     }
 
     public void ChangeStage()

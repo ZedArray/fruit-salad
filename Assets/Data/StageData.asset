@@ -24,8 +24,8 @@ MonoBehaviour:
     enabledStages: 
     skipOnRepeat: 1
     hideName: 1
-    stageDuration: 3
-  - name: Blade Stage
+    stageDuration: 2
+  - name: BS Break
     lines:
     - "Let\u2019s do this. "
     - "As if i couldn\u2019t slice an apple "
@@ -34,11 +34,17 @@ MonoBehaviour:
     - "I can\u2019t believe they gave me this! "
     - "Alright, let\u2019s get you sliced! "
     - "I\u2019m so tired today. "
-    enabledStages: 000000000300000004000000i
+    enabledStages: 
     skipOnRepeat: 0
     hideName: 0
+    stageDuration: 2
+  - name: Blade Stage
+    lines: []
+    enabledStages: 000000000300000004000000i
+    skipOnRepeat: 0
+    hideName: 1
     stageDuration: 25
-  - name: Utensil Stage
+  - name: US Break
     lines:
     - 'What kind of apple are you? '
     - "Something isn\u2019t right. "
@@ -51,11 +57,17 @@ MonoBehaviour:
     - 'Is it me or the apple? '
     - 'This is not happening! '
     - "This can\u2019t be real! "
-    enabledStages: 010000000300000004000000i
+    enabledStages: 
     skipOnRepeat: 0
     hideName: 0
+    stageDuration: 2
+  - name: Utensil Stage
+    lines: []
+    enabledStages: 010000000300000004000000i
+    skipOnRepeat: 0
+    hideName: 1
     stageDuration: 25
-  - name: Hot Slashes Stage
+  - name: HSS Break
     lines:
     - 'I look like an amateur! '
     - 'I got you now! '
@@ -67,7 +79,13 @@ MonoBehaviour:
     - 'Try dodging this! '
     - "I\u2019m talking to an apple. What\u2019s wrong with me? "
     - "I don\u2019t even like apples. "
-    enabledStages: 020000000300000004000000i
+    enabledStages: 
     skipOnRepeat: 0
     hideName: 0
+    stageDuration: 2
+  - name: Hot Slashes Stage
+    lines: []
+    enabledStages: 020000000300000004000000i
+    skipOnRepeat: 0
+    hideName: 1
     stageDuration: 20
