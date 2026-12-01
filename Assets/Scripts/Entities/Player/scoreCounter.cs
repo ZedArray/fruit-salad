@@ -63,7 +63,7 @@ public class scoreCounter : MonoBehaviour
 
     public void restart()
     {
-        TransitionManager.instance.startTransition(3);
+        TransitionManager.instance.startTransition(2); // via the loading screen
     }
 
     public void menu()

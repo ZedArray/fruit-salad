@@ -65,6 +65,9 @@ public class Fruit : MonoBehaviour, IDamageable
     [SerializeField]
     private bool godMode = false;
 
+    // static, so reset before any Start (StageManager checks it) reads last run's value
+    void Awake() => dead = false;
+
     void Start()
     {
         instance = this;
@@ -72,7 +75,6 @@ public class Fruit : MonoBehaviour, IDamageable
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         shadowOffset = shadow.position - this.transform.position;
-        dead = false;
         idle = 0f;
         coinCaught = 0;
         sr = GetComponent<SpriteRenderer>();

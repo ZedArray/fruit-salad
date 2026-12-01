@@ -14,6 +14,8 @@ public class StageManager : MonoBehaviour
     [SerializeField] private float typeDelay = 0.04f;
     [SerializeField] private float eraseDelay = 0.015f;
     [SerializeField] private Babble babble;
+    [Tooltip("Shown instantly before each line so it's clear who's talking. Plain text, no rich-text tags.")]
+    [SerializeField] private string speaker = "Chef: ";
     private Coroutine stageNameRoutine;
 
 
@@ -65,22 +67,23 @@ public class StageManager : MonoBehaviour
     // types the line out with babble, holds, then backspaces it away
     private IEnumerator ShowStageName(string line)
     {
-        stageNameText.text = line;
-        stageNameText.maxVisibleCharacters = 0;
+        stageNameText.text = speaker + line;
+        int start = speaker.Length;
+        stageNameText.maxVisibleCharacters = start;
         Bubble.SetActive(true);
         stageNameText.ForceMeshUpdate();
         int count = stageNameText.textInfo.characterCount;
         char[] chars = new char[count]; // copied: textInfo is rebuilt as visibility changes
         for (int i = 0; i < count; i++) chars[i] = stageNameText.textInfo.characterInfo[i].character;
 
-        for (int i = 0; i < count; i++)
+        for (int i = start; i < count; i++)
         {
             stageNameText.maxVisibleCharacters = i + 1;
             if (babble != null) babble.Say(chars[i]);
             yield return new WaitForSeconds(".,!?\u2026".IndexOf(chars[i]) >= 0 ? typeDelay * 6 : typeDelay);
         }
         yield return new WaitForSeconds(stageNameDuration);
-        for (int i = count - 1; i >= 0; i--)
+        for (int i = count - 1; i >= start; i--)
         {
             stageNameText.maxVisibleCharacters = i;
             yield return new WaitForSeconds(eraseDelay);
@@ -90,6 +93,7 @@ public class StageManager : MonoBehaviour
 
     public void ChangeStage()
     {
+        if (Fruit.dead) return; // run's over: no more stage lines or spawner changes
         if (stage == stageAmount - 1)
         {
             repeating = true;
